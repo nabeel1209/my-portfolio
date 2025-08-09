@@ -13,6 +13,10 @@ jobs:
     name: build
     output: !RegistryOutput
       tags: flux-git.beel.my.id/my-portfolio/my-portfolio:latest
+    registryLogins:
+    - registryUrl: '@server_url@'
+      userName: '@job_token@'
+      passwordSecret: access token
     condition: SUCCESSFUL
     optional: false
   - !RunContainerStep
