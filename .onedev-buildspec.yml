@@ -19,6 +19,8 @@ jobs:
       passwordSecret: access token
     condition: SUCCESSFUL
     optional: false
+  triggers:
+  - !BranchUpdateTrigger {}
   retryCondition: never
   maxRetries: 3
   retryDelay: 30
