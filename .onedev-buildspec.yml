@@ -22,6 +22,10 @@ jobs:
   - !RunContainerStep
     name: run container
     image: my-portfolio:latest
+    registryLogins:
+    - registryUrl: '@server_url@'
+      userName: '@job_token@'
+      passwordSecret: access token
     useTTY: true
     condition: SUCCESSFUL
     optional: false
