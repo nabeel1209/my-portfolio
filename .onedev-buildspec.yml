@@ -1,0 +1,27 @@
+version: 40
+jobs:
+- name: CI
+  steps:
+  - !CheckoutStep
+    name: checkout
+    cloneCredential: !DefaultCredential {}
+    withLfs: false
+    withSubmodules: false
+    condition: SUCCESSFUL
+    optional: false
+  - !BuildImageStep
+    name: build
+    output: !RegistryOutput
+      tags: flux-git.beel.my.id/my-portfolio/my-portfolio:latest
+    condition: SUCCESSFUL
+    optional: false
+  - !RunContainerStep
+    name: run container
+    image: my-portfolio:latest
+    useTTY: true
+    condition: SUCCESSFUL
+    optional: false
+  retryCondition: never
+  maxRetries: 3
+  retryDelay: 30
+  timeout: 14400
