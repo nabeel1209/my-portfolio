@@ -19,16 +19,6 @@ jobs:
       passwordSecret: access token
     condition: SUCCESSFUL
     optional: false
-  - !RunContainerStep
-    name: run container
-    image: my-portfolio:latest
-    registryLogins:
-    - registryUrl: '@server_url@'
-      userName: '@job_token@'
-      passwordSecret: access token
-    useTTY: true
-    condition: SUCCESSFUL
-    optional: false
   retryCondition: never
   maxRetries: 3
   retryDelay: 30
