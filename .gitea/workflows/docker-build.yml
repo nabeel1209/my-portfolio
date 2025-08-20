@@ -34,5 +34,5 @@ jobs:
           file : ./Dockerfile
           push: true
           tags: |
-            flux-gitea.beel.my.id/nabeel/my-portfolio:latest
-            flux-gitea.beel.my.id/nabeel/my-portfolio:${{ github.sha }}
+            flux-gitea.beel.my.id/nabeel1209/my-portfolio:latest
+            flux-gitea.beel.my.id/nabeel1209/my-portfolio:${{ github.sha }}
