@@ -7,6 +7,7 @@ interface ExperienceItem {
   org: string;
   date: string;
   desc?: string;
+  points?: string[];
   logo?: string;
   badgeText?: string;
   type?: string;
@@ -25,9 +26,9 @@ const experiences: ExperienceItem[] = [
   {
     position: "Teaching Assistant of Database",
     org: "Faculty of Computer Science, Universitas Indonesia",
-    date: "Jan 2026 - Jun 2026",
+    date: "Jan 2026 - Present",
     type: "Academic Teaching",
-    desc: "Assisting students in relational database design, SQL queries, transaction management, and database indexing.",
+    desc: "Assisted lecturers in delivering core database concepts such as relational design, SQL queries, normalization, and transaction management. Guided students through hands-on exercises in database modeling and query optimization while evaluating assignments to deliver constructive feedback.",
     badgeText: "UI",
     logo: "/images/experiences/ui.png"
   },
@@ -36,25 +37,34 @@ const experiences: ExperienceItem[] = [
     org: "Faculty of Computer Science, Universitas Indonesia",
     date: "Jul 2025 - Dec 2025",
     type: "Academic Teaching",
-    desc: "Teaching statistical methods, probability distributions, hypothesis testing, and quantitative data analysis.",
+    desc: "Supported teaching of fundamental statistical concepts including descriptive statistics, probability distributions, and hypothesis testing. Assisted students with statistical software and data interpretation while conducting review sessions to enhance their analytical reasoning skills.",
     badgeText: "UI",
     logo: "/images/experiences/ui.png"
   },
   {
-    position: "Software Engineer",
-    org: "PT. Mitra Galperti",
+    position: "Software Engineer Intern",
+    org: "Mitra Galperti",
     date: "Jun 2025 - Dec 2025",
     type: "Internship",
-    desc: "Engineered web application features, backend REST APIs, and automated business workflows.",
+    desc: "Revamped the company profile website using Next.js and Tailwind CSS for improved UI/UX and responsiveness. Built and maintained RESTful APIs for cross-platform integration and developed a React Native warehouse management app for real-time inventory tracking.",
     badgeText: "MG",
     logo: "/images/experiences/mg.jpg"
+  },
+  {
+    position: "Frontend Developer",
+    org: "UI Women in Business Web Development",
+    date: "Mar 2025 - May 2025",
+    type: "Web Development",
+    desc: "Developed a high-performance, fully responsive event website using Next.js and Tailwind CSS. Translated UI/UX designs into pixel-perfect interactive web pages with reusable React components, managing the entire frontend codebase using a mobile-first approach.",
+    badgeText: "UIWIB",
+    logo: "/images/experiences/uiwb.webp"
   },
   {
     position: "Teaching Assistant of Programming Foundations 2",
     org: "Faculty of Computer Science, Universitas Indonesia",
     date: "Jan 2025 - Jun 2025",
     type: "Academic Teaching",
-    desc: "Guiding students through Object-Oriented Programming (OOP) in Java, GUI development, and software design patterns.",
+    desc: "Assisted in teaching Object-Oriented Programming in Java, covering inheritance, polymorphism, and data structures. Helped students debug code and apply software development best practices while evaluating assignments to improve code quality.",
     badgeText: "UI",
     logo: "/images/experiences/ui.png"
   },
@@ -63,48 +73,27 @@ const experiences: ExperienceItem[] = [
     org: "Forum Ukhuwah dan Kajian Islam Fasilkom UI",
     date: "Jun 2024 - Apr 2025",
     type: "Organization Staff",
-    desc: "Managed IT infrastructure, internal web systems, and digital platform maintenance for faculty organizations.",
+    desc: "Developed, tested, and maintained web applications using modern web frameworks. Ensured technical feasibility of UI/UX designs while optimizing web performance for maximum speed and scalability.",
+    badgeText: "FUKI",
     logo: "/images/experiences/fuki.png"
   },
   {
-    position: "Freshmen Mentor",
-    org: "PMB Fasilkom UI",
-    date: "Aug 2024 - Dec 2024",
-    type: "Mentorship",
-    desc: "Guided incoming CS freshmen through academic orientation, coding fundamentals, and university life.",
-    logo: "/images/experiences/pmb.jpg"
-  },
-  {
     position: "Event Staff",
-    org: "COMPFEST",
+    org: "Compfest",
     date: "May 2024 - Nov 2024",
     type: "Event Staff",
-    desc: "Coordinated logistics, speaker sessions, and execution for Indonesia's premier student IT festival.",
+    desc: "Coordinated logistics with speakers, performers, and vendors to ensure event schedules were met while managing event materials and operational preparation.",
+    badgeText: "COMPFEST",
     logo: "/images/experiences/compfest.png"
   },
   {
-    position: "Learning Mentor",
-    org: "Dasar-Dasar Pemrograman 0",
-    date: "Jun 2024 - Sep 2024",
-    type: "Mentorship",
-    desc: "Taught fundamental programming logic, algorithm structures, and Python basics to incoming students.",
-    logo: "/images/experiences/ddp0.jpg"
-  },
-  {
     position: "Student Mentor",
-    org: "BETIS Fasilkom UI",
-    date: "Jan 2024 - May 2024",
+    org: "Dasar-Dasar Pemrograman 0",
+    date: "Jun 2024 - Sept 2024",
     type: "Mentorship",
-    desc: "Mentored high school students in computer science fundamentals and college entrance examination preparation.",
-    logo: "/images/experiences/betis.jpg"
-  },
-  {
-    position: "PIC of Operational Division",
-    org: "GAUNG Fasilkom UI 2023 (Gathering CSUI 23)",
-    date: "Nov 2023",
-    type: "Event Leadership",
-    desc: "Led operational planning and logistics team for computer science batch gathering event.",
-    logo: "/images/experiences/gaung.jpg"
+    desc: "Taught foundational programming principles such as control structures, data types, and algorithms. Conducted one-on-one and group mentoring sessions to support student learning and gathered feedback to enhance course effectiveness.",
+    badgeText: "DDP0",
+    logo: "/images/experiences/ddp0.jpg"
   }
 ];
 
@@ -151,7 +140,7 @@ const ExperienceSection = forwardRef<HTMLDivElement>(function ExperienceSection(
 
               {/* Timeline Item Card */}
               <div className="glass-card glass-card-hover p-6 rounded-2xl flex flex-col md:flex-row md:items-start justify-between gap-4">
-                <div>
+                <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2.5 mb-1">
                     <h3 className="font-sora font-semibold text-lg text-white group-hover:text-zinc-200">
                       {exp.position}

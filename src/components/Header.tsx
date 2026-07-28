@@ -29,7 +29,7 @@ export default function Header(props: { refList: MutableRefObject<HTMLDivElement
           />
         </div>
         <span className="font-sora font-semibold text-white text-base tracking-tight group-hover:text-zinc-200">
-          Nabeel.
+          nabeel.
         </span>
       </div>
 

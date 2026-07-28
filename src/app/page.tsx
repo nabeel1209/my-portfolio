@@ -64,7 +64,7 @@ export default function Home() {
             </div>
             <div>
               <span className="font-sora font-semibold text-white text-sm block">Nabeel Muhammad</span>
-              <span className="font-inter text-xs text-zinc-400">Data Science & Software Engineering @ UI</span>
+              <span className="font-inter text-xs text-zinc-400">Data Science & Software Engineering</span>
             </div>
           </div>
 

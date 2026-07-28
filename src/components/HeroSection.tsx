@@ -57,19 +57,19 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(function HeroSe
 
       {/* Terminal Prompt Tagline */}
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-zinc-900/90 border border-white/10 font-mono text-sm shadow-sm">
-        <span className="text-emerald-400">~/nabeel</span>
+        <span className="text-emerald-400">~/nabeel-muhammad</span>
         <span className="text-zinc-600">$:</span>
         <span className="text-zinc-200">whoami</span>
       </div> 
 
       {/* Main Technical Headline */}
       <h1 className="font-sora font-bold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.12] max-w-4xl">
-        Engineering <span className="bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">scalable web applications</span> and data-driven systems.
+        Engineering <span className="bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent">scalable web applications</span> & data-driven systems.
       </h1>
 
       {/* Subtitle */}
       <p className="font-inter text-zinc-400 text-base md:text-lg max-w-2xl font-normal leading-relaxed">
-        Information Systems student at Universitas Indonesia crafting modern digital products, robust web architectures, and analytical solutions.
+        Full-stack developer and data specialist with proven experience engineering production-grade web applications, mobile platforms, and analytical data pipelines.
       </p>
 
       {/* Action Buttons */}
