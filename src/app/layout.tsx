@@ -61,7 +61,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${sora.variable} ${poppins.variable} bg-[#0f0615] w-screen flex flex-col justify-center items-center overflow-x-hidden`}>
+      <body className={`${inter.variable} ${sora.variable} ${poppins.variable} bg-[#09090b] text-[#f4f4f5] w-full min-h-screen flex flex-col items-center overflow-x-hidden selection:bg-white selection:text-black`}>
         {children}
         <Analytics/>
         <SpeedInsights/>

@@ -1,240 +1,127 @@
+'use client';
 import Image from "next/image";
-import { forwardRef, MutableRefObject, useEffect, useRef, useState} from "react";
-type TechStackData = {
-  src: string;
+import { forwardRef, useState } from "react";
+
+interface TechItem {
   name: string;
-  width: number;
-  height: number;
+  src?: string;
+  badgeText?: string;
+  whiteBg?: boolean;
+}
+
+const categories: { [key: string]: TechItem[] } = {
+  Languages: [
+    { name: "Python", src: "/images/techStack/python.png" },
+    { name: "Go (Golang)", src: "/images/techStack/golang.svg" },
+    { name: "TypeScript", src: "/images/techStack/typescript.png" },
+    { name: "JavaScript", src: "/images/techStack/javascript.png" },
+    { name: "Java", src: "/images/techStack/java.png" },
+    { name: "Dart", src: "/images/techStack/dart.png" }
+  ],
+  Frameworks: [
+    { name: "Next.js", src: "/images/techStack/nextjs.png"},
+    { name: "Spring Boot", src: "/images/techStack/spring-boot.svg" },
+    { name: "Django", src: "/images/techStack/django.png" },
+    { name: "Tailwind CSS", src: "/images/techStack/tailwind.png" },
+    { name: "Flutter", src: "/images/techStack/flutter.png" },
+    { name: "Expo", src: "/images/techStack/expo.png"}
+  ],
+  "Data Science & AI": [
+    { name: "Pandas", src: "/images/techStack/pandas-white.svg", whiteBg: true },
+    { name: "NumPy", src: "/images/techStack/numpy.svg" },
+    { name: "Scikit-Learn", src: "/images/techStack/scikit-learn.svg" },
+    { name: "PyTorch", src: "/images/techStack/pytorch.svg" },
+    { name: "Matplotlib", src: "/images/techStack/matplotlib.png" },
+    { name: "Seaborn", src: "/images/techStack/seaborn.svg" }
+  ],
+  Libraries: [
+    { name: "React", src: "/images/techStack/react.png" },
+    { name: "NextAuth.js", src: "/images/techStack/next-auth.png" }
+  ],
+  Databases: [
+    { name: "PostgreSQL", src: "/images/techStack/postgres.png" },
+    { name: "MySQL", src: "/images/techStack/mysql.png", whiteBg: true },
+    { name: "Supabase", src: "/images/techStack/supabase.jpg" },
+    { name: "Firebase", src: "/images/techStack/firebase.png" }
+  ],
+  Tools: [
+    { name: "Git", src: "/images/techStack/git.png" },
+    { name: "Docker", src: "/images/techStack/docker.svg" },
+    { name: "Figma", src: "/images/techStack/figma.png" }
+  ]
 };
 
-function TechStack(data: TechStackData) {
-  return (
-    <div className="flex flex-col gap-2 w-28 p-1 justify-center items-center text-white font-sora font-semibold text-lg group-hover:hover:opacity-100 group-hover:hover:scale-100 group-hover:opacity-50 group-hover:scale-95  transition-all duration-500 ease-in-out lg:w-32">
-      <Image
-        src={data.src}
-        alt=""
-        className="w-auto h-16 rounded-xl lg:h-14"
-        width={data.width}
-        height={data.height}
-      />
-      {data.name}
-    </div>
-  );
-}
-function LanguagesPages() {
-  return (
-    <div className="p-4 py-6 rounded-3xl bg-[#ffffff17] grid grid-cols-[repeat(auto-fill,7rem)] grid-rows-[repeat(auto-fill,7rem)] justify-evenly gap-y-8 group hover:scale-105 transition-all duration-500 ease-in-out lg:gap-x-4">
-      <TechStack
-        src="/images/techStack/python.png"
-        width={383}
-        height={383}
-        name="Python"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/java.png"
-        width={383}
-        height={383}
-        name="Java"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/javascript.png"
-        width={383}
-        height={383}
-        name="Javascript"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/typescript.png"
-        width={383}
-        height={383}
-        name="Typescript"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/dart.png"
-        width={383}
-        height={383}
-        name="Dart"
-      ></TechStack>
-      
-    </div>
-  );
-}
-function LibrariesPages() {
-  return (
-    <div className="p-4 py-6 rounded-3xl bg-[#ffffff17] grid grid-cols-[repeat(auto-fill,7rem)] grid-rows-[repeat(auto-fill,7rem)] justify-evenly gap-y-8 group hover:scale-105 transition-all duration-500 ease-in-out lg:gap-x-4">
-      <TechStack
-        src="/images/techStack/react.png"
-        width={383}
-        height={383}
-        name="React"
-      ></TechStack>
-    </div>
-  );
-}
-function FrameworksPages() {
-  return (
-    <div className="p-4 py-6 rounded-3xl bg-[#ffffff17] grid grid-cols-[repeat(auto-fill,7rem)] grid-rows-[repeat(auto-fill,7rem)] justify-evenly gap-y-8 group hover:scale-105 transition-all duration-500 ease-in-out lg:gap-x-4">
-      <TechStack
-        src="/images/techStack/nextjs.png"
-        width={383}
-        height={383}
-        name="Next.js"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/tailwind.png"
-        width={383}
-        height={383}
-        name="Tailwind"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/django.png"
-        width={383}
-        height={383}
-        name="Django"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/flutter.png"
-        width={383}
-        height={383}
-        name="Flutter"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/expo.png"
-        width={383}
-        height={383}
-        name="Expo"
-      ></TechStack>
-    </div>
-  );
-}
-function DatabasesPages() {
-  return (
-    <div className="p-4 py-6 rounded-3xl bg-[#ffffff17] grid grid-cols-[repeat(auto-fill,7rem)] grid-rows-[repeat(auto-fill,7rem)] justify-evenly gap-y-8 group hover:scale-105 transition-all duration-500 ease-in-out lg:gap-x-4">
-      <TechStack
-        src="/images/techStack/firebase.png"
-        width={383}
-        height={383}
-        name="Firebase"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/supabase.jpg"
-        width={383}
-        height={383}
-        name="Supabase"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/postgres.png"
-        width={383}
-        height={383}
-        name="PostgreSQL"
-      ></TechStack>
-    </div>
-  );
-}
-function OtherPages() {
-  return (
-    <div className="p-4 py-6 rounded-3xl bg-[#ffffff17] grid grid-cols-[repeat(auto-fill,7rem)] grid-rows-[repeat(auto-fill,7rem)] justify-evenly gap-y-8 group hover:scale-105 transition-all duration-500 ease-in-out lg:gap-x-4">
-      <TechStack
-        src="/images/techStack/figma.png"
-        width={383}
-        height={383}
-        name="Figma"
-      ></TechStack>
-      <TechStack
-        src="/images/techStack/git.png"
-        width={383}
-        height={383}
-        name="Git"
-      ></TechStack>
-    </div>
-  );
-}
-function PagesSelector(data: {
-  page: MutableRefObject<HTMLDivElement>;
-  pageList: MutableRefObject<HTMLDivElement>[];
-}) {
-  useEffect(() => {
-    for (let page of data.pageList) {
-      if (data.page == page) {
-        page.current.style.backgroundColor = "white";
-        page.current.style.webkitTextFillColor = "#0f0615";
-      } else {
-        page.current.style.backgroundColor = "#0f0615";
-        page.current.style.webkitTextFillColor = "white";
-      }
-    }
-  });
-  switch (data.page) {
-    case data.pageList.at(0):
-      return <LanguagesPages />;
-    case data.pageList.at(1):
-      return <LibrariesPages />;
-    case data.pageList.at(2):
-      return <FrameworksPages />;
-    case data.pageList.at(3):
-      return <DatabasesPages />;
-    case data.pageList.at(4):
-      return <OtherPages />;
-  }
-  return <></>;
-}
+const TechStackSection = forwardRef<HTMLDivElement>(function TechStackSection(props, ref) {
+  const [activeCategory, setActiveCategory] = useState("Languages");
 
-const TechStackSection = forwardRef(function TechStackSection(props, ref) {
-  const languages = useRef() as MutableRefObject<HTMLDivElement>;
-  const libraries = useRef() as MutableRefObject<HTMLDivElement>;
-  const frameworks = useRef() as MutableRefObject<HTMLDivElement>;
-  const databases = useRef() as MutableRefObject<HTMLDivElement>;
-  const other = useRef() as MutableRefObject<HTMLDivElement>;
-  const pageList = [languages, libraries, frameworks, databases, other];
-  const [pages, setPages] = useState(languages);
   return (
-    <section
-      className="relative w-full p-8 mt-16 flex flex-col gap-5 scroll-mt-28 sm:w-[40rem] lg:w-[85%] lg:items-start lg:p-0"
-      ref={ref as any}
-    >
-      <h1 className="font-sora font-bold text-white text-3xl text-center xl:text-4xl">
-        Tech Stack
-      </h1>
-      <div className="flex flex-col gap-4 lg:w-full">
-        <div className="flex gap-2 w-full flex-wrap justify-center text-[1rem] font-inter text-white font-medium lg:text-[1.125rem] lg:w-fit">
-          <div
-            className="py-2 px-4 rounded-xl hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer"
-            ref={languages}
-            onClick={(e) => setPages(languages)}
+    <section ref={ref} className="w-full max-w-5xl px-6 py-12 scroll-mt-24">
+      {/* Header */}
+      <div className="flex flex-col justify-between mb-8 gap-2">
+        <span className="text-xs font-inter font-medium text-zinc-400 tracking-wider uppercase">
+          Technologies & Tools
+        </span>
+        <h2 className="font-sora font-bold text-3xl md:text-4xl text-white">
+          Tech Stack
+        </h2>
+        <p className="font-inter text-zinc-400 text-sm max-w-2xl leading-relaxed">
+          Languages, frameworks, databases, data science libraries, and developer utilities I work with.
+        </p>
+      </div>
+
+      {/* Category Pills Selector */}
+      <div className="flex flex-wrap gap-2 mb-8">
+        {Object.keys(categories).map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setActiveCategory(cat)}
+            className={`px-4 py-2 rounded-full font-inter text-xs md:text-sm font-medium transition-all ${
+              activeCategory === cat
+                ? "bg-white text-zinc-950 shadow-sm"
+                : "bg-zinc-900/80 text-zinc-400 border border-white/5 hover:text-white hover:border-white/20"
+            }`}
           >
-            Languages
-          </div>
-          <div
-            className="py-2 px-4 hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer rounded-xl"
-            ref={libraries}
-            onClick={(e) => setPages(libraries)}
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Grid of Tech Badges */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        {categories[activeCategory].map((tech, idx) => (
+          <div 
+            key={idx} 
+            className="glass-card glass-card-hover p-4 rounded-2xl flex items-center gap-3 group"
           >
-            Libraries
+            <div 
+              className={`w-10 h-10 rounded-xl overflow-hidden shrink-0 flex items-center justify-center p-1.5 transition-colors ${
+                tech.whiteBg 
+                  ? "bg-white border border-white" 
+                  : "bg-zinc-900 border border-white/10"
+              }`}
+            >
+              {tech.src ? (
+                <Image 
+                  src={tech.src} 
+                  alt={tech.name} 
+                  width={80} 
+                  height={80} 
+                  className="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                />
+              ) : (
+                <span className="font-sora font-bold text-xs text-white tracking-wider">
+                  {tech.badgeText || "TECH"}
+                </span>
+              )}
+            </div>
+            <span className="font-sora font-medium text-sm text-zinc-200 group-hover:text-white">
+              {tech.name}
+            </span>
           </div>
-          <div
-            className="py-2 px-4 hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer rounded-xl"
-            ref={frameworks}
-            onClick={(e) => setPages(frameworks)}
-          >
-            Frameworks
-          </div>
-          <div
-            className="py-2 px-4 hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer rounded-xl"
-            ref={databases}
-            onClick={(e) => setPages(databases)}
-          >
-            Databases
-          </div>
-          <div
-            className="py-2 px-4 hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer rounded-xl"
-            ref={other}
-            onClick={(e) => setPages(other)}
-          >
-            Other
-          </div>
-        </div>
-        <PagesSelector page={pages} pageList={pageList} />
+        ))}
       </div>
     </section>
   );
 });
+
 export default TechStackSection;

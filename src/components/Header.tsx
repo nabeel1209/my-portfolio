@@ -1,79 +1,108 @@
-import Image from "next/image"
-import { MutableRefObject, useRef, useState } from "react"
-import SplitText from "./SplitText.jsx"
-function handleMenu(status:boolean, listRef:MutableRefObject<HTMLSpanElement>[]){
-    if(!status){
-        listRef[0].current.classList.add('animate-navSlideRight');
-        listRef[1].current.classList.add('animate-topSlideRight');
-        listRef[2].current.classList.add('animate-midSlideRight');
-        listRef[3].current.classList.add('animate-botSlideRight');
-        setTimeout(()=>{
-            listRef[0].current.classList.remove('animate-navSlideRight');
-            listRef[0].current.style.transform = "translate(0%)";
-            listRef[1].current.classList.remove('animate-topSlideRight');
-            listRef[1].current.style.transform="rotate(45deg)";
-            listRef[2].current.classList.remove('animate-midSlideRight');
-            listRef[2].current.style.scale="0";
-            listRef[3].current.classList.remove('animate-botSlideRight');
-            listRef[3].current.style.transform="rotate(-45deg)"
-        }, 1000);
-    }else{
-        listRef[0].current.classList.add('animate-navSlideLeft');
-        listRef[1].current.classList.add('animate-topSlideLeft');
-        listRef[2].current.classList.add('animate-midSlideLeft');
-        listRef[3].current.classList.add('animate-botSlideLeft');
-        setTimeout(()=>{
-            listRef[0].current.classList.remove('animate-navSlideLeft');
-            listRef[0].current.style.transform = "translate(-100%)";
-            listRef[1].current.classList.remove('animate-topSlideLeft');
-            listRef[1].current.style.transform="rotate(0deg)";
-            listRef[2].current.classList.remove('animate-midSlideLeft');
-            listRef[2].current.style.scale="1";
-            listRef[3].current.classList.remove('animate-botSlideLeft');
-            listRef[3].current.style.transform="rotate(0deg)"
-        }, 1000);
+'use client';
+import Image from "next/image";
+import { MutableRefObject, useState } from "react";
+
+export default function Header(props: { refList: MutableRefObject<HTMLDivElement>[] }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const scrollTo = (ref?: MutableRefObject<HTMLDivElement>) => {
+    if (ref && ref.current) {
+      ref.current.scrollIntoView({ behavior: 'smooth' });
     }
-}
+    setMobileOpen(false);
+  };
 
-function scrollTo(ref:MutableRefObject<HTMLDivElement>){
-    ref.current.scrollIntoView();
-}
+  return (
+    <header className="fixed top-4 z-50 w-[92%] max-w-5xl flex items-center justify-between px-4 py-2.5 rounded-full glass-pill-nav transition-all duration-300">
+      {/* Brand & Avatar */}
+      <div 
+        onClick={() => scrollTo(props.refList[0])}
+        className="flex items-center gap-3 cursor-pointer group"
+      >
+        <div className="w-9 h-9 rounded-full overflow-hidden border border-white/20 p-0.5 bg-zinc-900 group-hover:scale-105 transition-transform">
+          <Image 
+            src="/images/LOGO.png" 
+            alt="Nabeel" 
+            width={100} 
+            height={100} 
+            className="w-full h-full object-cover rounded-full"
+          />
+        </div>
+        <span className="font-sora font-semibold text-white text-base tracking-tight group-hover:text-zinc-200">
+          Nabeel.
+        </span>
+      </div>
 
+      {/* Desktop Navigation Links */}
+      <nav className="hidden md:flex items-center gap-7 font-inter text-sm text-zinc-400 font-medium">
+        <button 
+          onClick={() => scrollTo(props.refList[0])} 
+          className="hover:text-white transition-colors"
+        >
+          Home
+        </button>
+        <button 
+          onClick={() => scrollTo(props.refList[1])} 
+          className="hover:text-white transition-colors"
+        >
+          About & Skills
+        </button>
+        <button 
+          onClick={() => scrollTo(props.refList[2])} 
+          className="hover:text-white transition-colors"
+        >
+          Projects
+        </button>
+        <button 
+          onClick={() => scrollTo(props.refList[3])} 
+          className="hover:text-white transition-colors"
+        >
+          Experience
+        </button>
+        <button 
+          onClick={() => scrollTo(props.refList[4])} 
+          className="hover:text-white transition-colors"
+        >
+          Tech Stack
+        </button>
+      </nav>
 
-export default function Header(props:{refList:MutableRefObject<HTMLDivElement>[]}){
-    const [openMenu, setOpenMenu] = useState(false);
-    const header = useRef() as MutableRefObject<HTMLDivElement>;
-    const menu1 = useRef() as MutableRefObject<HTMLSpanElement>;
-    const menu2 = useRef() as MutableRefObject<HTMLSpanElement>;
-    const menu3 = useRef() as MutableRefObject<HTMLSpanElement>;
-    return(
-        <header className='fixed p-8 pt-20 w-[12.5rem] h-screen bg-[#ffffff17] rounded-r-3xl backdrop-blur-[0.5rem] top-0 flex flex-col justify-start z-50 -translate-x-full self-start lg:translate-x-0 lg:self-center lg:w-[90%] lg:p-0 lg:h-[4.4rem] lg:flex-row lg:top-3 lg:rounded-full lg:items-center lg:px-4  lg:justify-between max-w-[1536px]' ref={header}>
-            <div className='flex flex-col mt-5 mb-2 gap-3 lg:flex-row lg:h-20 lg:m-0 lg:items-center lg:gap-4'>
-                <a href=""><Image className='w-16 lg:w-auto lg:h-12' src='/images/LOGO.png' alt='' width={1500} height={1500}></Image></a>
-                {/* <h1 className='font-poppins text-white font-semibold text-2xl lg:text-xl xl:text-2xl'>Nabeel Muhammad</h1> */}
-                <SplitText
-                    text="Nabeel Muhammad"
-                    className="font-poppins text-white font-semibold text-2xl lg:text-xl xl:text-2xl"
-                    delay={125}
-                    animationFrom={{ opacity: 0, transform: 'translate3d(0,50px,0)' }}
-                    animationTo={{ opacity: 1, transform: 'translate3d(0,0,0)' }}
-                    easing="easeOutCubic"
-                    threshold={0.2}
-                    rootMargin="50px"
-                    onLetterAnimationComplete={()=>{}}
-                    textAlign="start"
-                />
-            </div>
-            <nav className='flex flex-col gap-8 my-16 font-inter text-white font-normal text-lg p-1 lg:flex-row lg:gap-20 lg:text-[1rem] lg:items-center lg:my-0 lg:mr-12 lg:select-none'>
-                <a className='cursor-pointer hover:font-medium hover:scale-105 lg:text-center lg:w-16 transition-all duration-500' onClick={(e)=>{scrollTo(props.refList[0]);if(window.innerWidth<1024){setOpenMenu(!openMenu);handleMenu(openMenu, [header, menu1, menu2, menu3]);setOpenMenu(!openMenu)}}}>Home</a>
-                <a className='cursor-pointer hover:font-medium hover:scale-105 lg:text-center lg:w-16 transition-all duration-500' onClick={(e)=>{scrollTo(props.refList[1]);if(window.innerWidth<1024){setOpenMenu(!openMenu);handleMenu(openMenu, [header, menu1, menu2, menu3]);setOpenMenu(!openMenu)}}}>About</a>
-                <a className='cursor-pointer hover:font-medium hover:scale-105 lg:text-center lg:w-24 transition-all duration-500' onClick={(e)=>{scrollTo(props.refList[3]);if(window.innerWidth<1024){setOpenMenu(!openMenu);handleMenu(openMenu, [header, menu1, menu2, menu3]);setOpenMenu(!openMenu)}}}>Tech Stack</a>
-                <a className='cursor-pointer hover:font-medium hover:scale-105 lg:text-center lg:w-16 transition-all duration-500' onClick={(e)=>{scrollTo(props.refList[2]);if(window.innerWidth<1024){setOpenMenu(!openMenu);handleMenu(openMenu, [header, menu1, menu2, menu3]);setOpenMenu(!openMenu)}}}>Projects</a>
-            </nav>
-            <div className='fixed -right-7 top-6 w-10 h-[2.083125rem] translate-x-full justify-between flex flex-col cursor-pointer lg:hidden' onClick={(e)=>{handleMenu(openMenu, [header, menu1, menu2, menu3]);setOpenMenu(!openMenu)}}>
-                <span className='w-full h-[0.3125rem] bg-[#ffffffb0] backdrop-blur-[8px] rounded-full origin-[left_center]' ref={menu1}></span>
-                <span className='w-full h-[0.3125rem] bg-[#ffffffb0] backdrop-blur-[8px] rounded-full origin-center' ref={menu2}></span>
-                <span className='w-full h-[0.3125rem] bg-[#ffffffb0] backdrop-blur-[8px] rounded-full origin-[left_center]' ref={menu3}></span>
-            </div>
-        </header>)
+      {/* Action CTA Pill Button */}
+      <div className="flex items-center gap-3">
+        <button 
+          onClick={() => scrollTo(props.refList[5])} 
+          className="bg-white text-zinc-950 font-sora font-semibold text-xs md:text-sm px-4 py-2 rounded-full hover:bg-zinc-200 transition-all hover:scale-105 active:scale-95 shadow-sm"
+        >
+          Let&apos;s Talk
+        </button>
+
+        {/* Mobile Hamburger Button */}
+        <button 
+          onClick={() => setMobileOpen(!mobileOpen)} 
+          className="md:hidden p-2 text-zinc-300 hover:text-white focus:outline-none"
+          aria-label="Toggle menu"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {mobileOpen ? (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            )}
+          </svg>
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="absolute top-16 left-0 w-full glass-card rounded-2xl p-6 flex flex-col gap-4 text-center font-inter text-sm text-zinc-300 shadow-2xl md:hidden">
+          <button onClick={() => scrollTo(props.refList[0])} className="py-2 hover:text-white border-b border-white/5">Home</button>
+          <button onClick={() => scrollTo(props.refList[1])} className="py-2 hover:text-white border-b border-white/5">About & Skills</button>
+          <button onClick={() => scrollTo(props.refList[2])} className="py-2 hover:text-white border-b border-white/5">Projects</button>
+          <button onClick={() => scrollTo(props.refList[3])} className="py-2 hover:text-white border-b border-white/5">Experience</button>
+          <button onClick={() => scrollTo(props.refList[4])} className="py-2 hover:text-white border-b border-white/5">Tech Stack</button>
+          <button onClick={() => scrollTo(props.refList[5])} className="py-2 text-white font-semibold">Contact</button>
+        </div>
+      )}
+    </header>
+  );
 }
