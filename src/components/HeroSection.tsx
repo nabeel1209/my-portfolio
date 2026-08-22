@@ -1,33 +1,32 @@
 'use client';
 import Image from "next/image";
-import { forwardRef, MutableRefObject, useEffect, useRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 
 interface HeroSectionProps {
   onExploreClick?: () => void;
 }
 
 const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(function HeroSection(props, ref) {
-  const heroImage = useRef() as MutableRefObject<HTMLImageElement>;
+  const heroImage = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.innerWidth >= 1024 && heroImage.current) {
+      const img = heroImage.current;
       const handleMove = (e: MouseEvent) => {
-        const height = heroImage.current.clientHeight;
-        const width = heroImage.current.clientWidth;
+        const height = img.clientHeight;
+        const width = img.clientWidth;
         const xVal = e.offsetX;
         const yVal = e.offsetY;
         const yRotation = 25 * ((xVal - width / 2) / width);
         const xRotation = -25 * ((yVal - height / 2) / height);
-        heroImage.current.style.transform = `perspective(600px) scale(1.08) rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
+        img.style.transform = `perspective(600px) scale(1.08) rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
       };
 
       const handleOut = () => {
-        if (heroImage.current) {
-          heroImage.current.style.transform = 'perspective(600px) scale(1) rotateX(0deg) rotateY(0deg)';
-        }
+        img.style.transform = 'perspective(600px) scale(1) rotateX(0deg) rotateY(0deg)';
       };
 
-      const img = heroImage.current;
+
       img.addEventListener('mousemove', handleMove);
       img.addEventListener('mouseleave', handleOut);
 

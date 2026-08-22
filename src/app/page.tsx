@@ -1,5 +1,5 @@
 'use client';
-import { MutableRefObject, useRef } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
@@ -10,12 +10,12 @@ import TechStackSection from '@/components/TechStackSection';
 import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
-  const heroRef = useRef() as MutableRefObject<HTMLDivElement>;
-  const bioRef = useRef() as MutableRefObject<HTMLDivElement>;
-  const projectRef = useRef() as MutableRefObject<HTMLDivElement>;
-  const experienceRef = useRef() as MutableRefObject<HTMLDivElement>;
-  const skillRef = useRef() as MutableRefObject<HTMLDivElement>;
-  const contactRef = useRef() as MutableRefObject<HTMLDivElement>;
+  const heroRef = useRef<HTMLDivElement>(null);
+  const bioRef = useRef<HTMLDivElement>(null);
+  const projectRef = useRef<HTMLDivElement>(null);
+  const experienceRef = useRef<HTMLDivElement>(null);
+  const skillRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
 
   // List passed to Header for smooth scroll section navigation
   const refList = [heroRef, bioRef, projectRef, experienceRef, skillRef, contactRef];

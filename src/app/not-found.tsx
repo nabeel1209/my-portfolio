@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Home, ArrowLeft, Search, Code, User, FolderOpen } from "lucide-react"
+import { Home } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export default function Custom404() {

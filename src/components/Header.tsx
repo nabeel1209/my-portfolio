@@ -1,11 +1,11 @@
 'use client';
 import Image from "next/image";
-import { MutableRefObject, useState } from "react";
+import { RefObject, useState } from "react";
 
-export default function Header(props: { refList: MutableRefObject<HTMLDivElement>[] }) {
+export default function Header(props: { refList: RefObject<HTMLDivElement | null>[] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const scrollTo = (ref?: MutableRefObject<HTMLDivElement>) => {
+  const scrollTo = (ref?: RefObject<HTMLDivElement | null>) => {
     if (ref && ref.current) {
       ref.current.scrollIntoView({ behavior: 'smooth' });
     }
