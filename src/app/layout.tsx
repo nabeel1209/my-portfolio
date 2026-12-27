@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Poppins, Sora } from "next/font/google";
+import { Inter } from "next/font/google";
+import { portfolio } from "@/data/portfolio";
 import "./globals.css";
-import { config } from '@fortawesome/fontawesome-svg-core'
-import '@fortawesome/fontawesome-svg-core/styles.css'
+import { config } from "@fortawesome/fontawesome-svg-core";
+import "@fortawesome/fontawesome-svg-core/styles.css";
 
-config.autoAddCss = false
+config.autoAddCss = false;
 
-const inter = Inter({ subsets: ["latin"] , variable:'--font-inter'});
-const poppins = Poppins({subsets:["latin"], variable:'--font-poppins', weight:['100', '200', '300', '400', '500', '600', '700', '800', '900']});
-const sora = Sora({subsets:['latin'], variable:'--font-sora'})
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nabeelmuhammad.my.id"),
-  title: "Nabeel Muhammad",
-  description: "Nabeel Muhammad is an Information Systems student at Universitas Indonesia specializing in software engineering, web development, and data science. Explore my projects, skills, and experiences.",
+  title: `${portfolio.name} | ${portfolio.role}`,
+  description:
+    "Nabeel Muhammad is an Information Systems student at Universitas Indonesia specializing in software engineering, web development, and data science. Explore my projects, skills, and experiences.",
   keywords: [
     "Nabeel Muhammad",
     "Universitas Indonesia",
@@ -38,7 +38,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Nabeel Muhammad",
-    description: "Explore my projects, skills, and experiences in web development, software engineering, and data science.",
+    description:
+      "Explore my projects, skills, and experiences in web development, software engineering, and data science.",
     url: "https://nabeelmuhammad.my.id",
     siteName: "Nabeel Muhammad Portfolio",
     locale: "en_US",
@@ -55,7 +56,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nabeel Muhammad",
-    description: "Explore my journey in software engineering, web development, and data science.",
+    description:
+      "Explore my journey in software engineering, web development, and data science.",
     images: ["/images/fotodiri.png"],
   },
   robots: {
@@ -64,9 +66,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
@@ -77,19 +79,19 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": "https://nabeelmuhammad.my.id/#person",
-      "name": "Nabeel Muhammad",
-      "url": "https://nabeelmuhammad.my.id",
-      "image": "https://nabeelmuhammad.my.id/images/fotodiri.png",
-      "jobTitle": "Software Engineer & Data Specialist",
-      "worksFor": {
+      name: "Nabeel Muhammad",
+      url: "https://nabeelmuhammad.my.id",
+      image: "https://nabeelmuhammad.my.id/images/fotodiri.png",
+      jobTitle: portfolio.role,
+      worksFor: {
         "@type": "EducationalOrganization",
-        "name": "Universitas Indonesia"
+        name: "Universitas Indonesia",
       },
-      "sameAs": [
+      sameAs: [
         "https://github.com/nabeel1209",
-        "https://www.linkedin.com/in/nabeelmuhammad12/"
+        "https://www.linkedin.com/in/nabeelmuhammad12/",
       ],
-      "knowsAbout": [
+      knowsAbout: [
         "Software Engineering",
         "Web Development",
         "Data Science",
@@ -97,21 +99,22 @@ const jsonLd = {
         "Database Systems",
         "Python",
         "TypeScript",
-        "Next.js"
-      ]
+        "Next.js",
+      ],
     },
     {
       "@type": "WebSite",
       "@id": "https://nabeelmuhammad.my.id/#website",
-      "url": "https://nabeelmuhammad.my.id",
-      "name": "Nabeel Muhammad Portfolio",
-      "description": "Portfolio of Nabeel Muhammad - Information Systems student at Universitas Indonesia specializing in software engineering and data science.",
-      "publisher": {
-        "@id": "https://nabeelmuhammad.my.id/#person"
+      url: "https://nabeelmuhammad.my.id",
+      name: "Nabeel Muhammad Portfolio",
+      description:
+        "Portfolio of Nabeel Muhammad - Information Systems student at Universitas Indonesia specializing in software engineering and data science.",
+      publisher: {
+        "@id": "https://nabeelmuhammad.my.id/#person",
       },
-      "inLanguage": "en-US"
-    }
-  ]
+      inLanguage: "en-US",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -121,7 +124,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${sora.variable} ${poppins.variable} bg-[#09090b] text-[#f4f4f5] w-full min-h-screen flex flex-col items-center overflow-x-hidden selection:bg-white selection:text-black`}>
+      <body className={inter.variable}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -131,4 +134,3 @@ export default function RootLayout({
     </html>
   );
 }
-
