@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { education, Experience, experiences } from "@/data/portfolio";
 
 /** The first roles get a large stop with details; the rest are one short line each. */
-const MAIN_ROLES = 4;
+const MAIN_ROLES = 5;
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
 function Details({ job }: { job: Experience }) {

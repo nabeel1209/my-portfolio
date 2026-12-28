@@ -11,7 +11,8 @@ I'm an Information Systems undergraduate at Universitas Indonesia, working in da
 | Role | Where | When |
 | --- | --- | --- |
 | Data Scientist (internship) | GoTo Group | Jun 2026 – Present |
-| Teaching Assistant | Universitas Indonesia | Jan 2025 – Present |
+| Freelance Web Developer | Colony Garden | Dec 2026 – Jan 2027 |
+| Teaching Assistant | Universitas Indonesia | Jan 2025 – Dec 2026 |
 | Software Engineer (internship) | Mitra Galperti | Jun 2025 – Dec 2025 |
 | Frontend Developer | UI Women in Business | Mar 2025 – May 2025 |
 
@@ -21,6 +22,7 @@ The website and the CV have the details, along with earlier roles.
 
 | Project | What it is | Built with |
 | --- | --- | --- |
+| [Colony Garden](https://colonygardenid.com/) | A bilingual website for a Jakarta garden company, with free consultations through WhatsApp | Astro, Tailwind CSS |
 | [UI Women in Business](https://uiwomeninbusiness.com/) | A student-led platform for mentorship, career events, and leadership resources | Next.js, Tailwind CSS |
 | [Sehanta](https://sehanta.beel.my.id/) | Clinic management: patient registration, therapist scheduling, and financial reporting | Next.js, TypeScript |
 | [Jajan Jogja](https://github.com/orgs/PBP-A02-2024/repositories) | Finding local food and planning a visit to Yogyakarta, on web and mobile | Django, Flutter |

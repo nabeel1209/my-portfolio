@@ -1743,7 +1743,8 @@ p {
   .spines {
     container-type: inline-size;
     --spine: clamp(60px, 6vw, 82px);
-    --panel: calc(100cqw - 5 * (var(--spine) + 8px));
+    /* 6 is the number of closed strips: one less than the projects listed. */
+    --panel: calc(100cqw - 6 * (var(--spine) + 8px));
   }
   .spines ul {
     display: flex;

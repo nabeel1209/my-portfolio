@@ -39,6 +39,18 @@ export const portfolio = {
 /** `color` and `ink` come from each project’s own screen; keep their contrast at 4.5 or more. */
 export const projects = [
   {
+    title: "Colony Garden",
+    category: "Business website",
+    description:
+      "A bilingual website for a Jakarta garden company, from its services to a free consultation on WhatsApp.",
+    image: "/images/projects/colony-garden.webp",
+    tech: ["Astro", "Tailwind CSS"],
+    href: "https://colonygardenid.com/",
+    github: null,
+    color: "#1f6a19",
+    ink: "#f8f5ea",
+  },
+  {
     title: "UI Women in Business",
     category: "Community & events",
     description:
@@ -173,10 +185,10 @@ export interface Experience {
 }
 
 export const teachingCourses: Course[] = [
-  { name: "Big Data Management", date: "Aug 2026 – Present" },
+  { name: "Big Data Management", date: "Aug 2026 – Dec 2026" },
   {
     name: "Enterprise Application Architecture & Programming",
-    date: "Aug 2026 – Present",
+    date: "Aug 2026 – Dec 2026",
   },
   {
     name: "Database",
@@ -213,11 +225,26 @@ export const experiences: Experience[] = [
     tools: "Python · PyTorch · Sentence Transformers",
   },
   {
+    role: "Freelance Web Developer",
+    headline:
+      "A garden company’s website that its own team can keep up to date.",
+    company: "Colony Garden",
+    date: "Dec 2026 – Jan 2027",
+    type: "Freelance",
+    logo: "/images/experiences/colony-garden.webp",
+    points: [
+      "Designed and built the company’s website, so homeowners can compare 6 garden services and ask for a free consultation through WhatsApp.",
+      "Set up a content management system so the client’s team can change text and photos without a developer, with checks that stop unusable photos before they reach the site.",
+      "Published every page in Indonesian and English, with search titles, descriptions, and a sitemap to help people find the company on Google.",
+    ],
+    tools: "Astro · TypeScript · Tailwind CSS",
+  },
+  {
     id: "teaching",
     role: "Teaching Assistant",
     headline: "Five courses taught, from object‑oriented Java to big data.",
     company: "Universitas Indonesia",
-    date: "Jan 2025 – Present",
+    date: "Jan 2025 – Dec 2026",
     type: "Faculty of Computer Science",
     logo: "/images/experiences/ui.png",
     courses: teachingCourses,
@@ -372,6 +399,7 @@ export const techFields: {
       { name: "Java", src: "/images/techStack/java.png" },
       { name: "Dart", src: "/images/techStack/dart.png" },
       { name: "Next.js", src: "/images/techStack/nextjs.png" },
+      { name: "Astro", src: "/images/techStack/astro.svg" },
       { name: "React", src: "/images/techStack/react.png" },
       { name: "Tailwind CSS", src: "/images/techStack/tailwind.png" },
       { name: "Spring Boot", src: "/images/techStack/spring-boot.svg" },
