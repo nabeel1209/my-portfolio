@@ -117,14 +117,14 @@ export const projects = [
     title: "Personal Portfolio",
     category: "Design & development",
     description:
-      "My earlier portfolio, bringing together projects, technical skills, and experience.",
-    image: "/images/projects/portfolio-website.png",
+      "This website, bringing together my projects, technical skills, and experience.",
+    image: "/images/projects/portfolio-website.webp",
     tech: ["Next.js", "Tailwind CSS"],
     href: "https://github.com/nabeel1209/my-portfolio",
     linkLabel: "View source",
     github: "https://github.com/nabeel1209/my-portfolio",
-    color: "#262a32",
-    ink: "#f8fafc",
+    color: "#3d666d",
+    ink: "#ffffff",
   },
 ];
 
