@@ -348,7 +348,7 @@ export const education = {
   headline: "Where it started: Information Systems.",
   degree: "Undergraduate",
   school: "Universitas Indonesia",
-  detail: "GPA 3.76 of 4.00",
+  detail: "GPA 3.73 of 4.00",
   date: "2023 – 2027",
   logo: "/images/experiences/ui.png",
 };
