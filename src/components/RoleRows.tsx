@@ -23,7 +23,7 @@ const points = groups.flatMap(({ x, y, fill }, group) =>
   }),
 );
 
-const shots = ["DocuForge", "Sehanta", "UI Women in Business"].flatMap(
+const shots = ["Sehanta", "UI Women in Business", "Colony Garden"].flatMap(
   (title) => projects.find((project) => project.title === title) ?? [],
 );
 
