@@ -1,6 +1,5 @@
 export const portfolio = {
   name: "Nabeel Muhammad",
-  firstName: "Nabeel",
   role: "Data Scientist & Software Engineer",
   roleLines: ["Data Scientist", "Software", "Engineer."],
   summary:

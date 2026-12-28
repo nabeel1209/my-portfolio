@@ -451,6 +451,10 @@ p {
 .role-intro {
   margin-bottom: 34px;
 }
+/* The second sentence moves to its own line whole. */
+.role-intro .muted-heading {
+  display: inline-block;
+}
 .role-rows {
   position: relative;
   border-bottom: 1px solid var(--border);

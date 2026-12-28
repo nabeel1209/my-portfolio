@@ -5,56 +5,38 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
+const site = "https://nabeelmuhammad.my.id";
+const title = `${portfolio.name} | ${portfolio.role}`;
+const description =
+  "Nabeel Muhammad, data scientist and software engineer. Information Systems student at Universitas Indonesia. Machine learning, data analysis, web and mobile.";
+const shareImage = {
+  url: "/images/share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Nabeel Muhammad, Data Scientist & Software Engineer, with an illustrated portrait",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nabeelmuhammad.my.id"),
-  title: `${portfolio.name} | ${portfolio.role}`,
-  description:
-    "Nabeel Muhammad is a data scientist and software engineer studying Information Systems at Universitas Indonesia, working in machine learning, data analysis, and web and mobile software.",
-  keywords: [
-    "Nabeel Muhammad",
-    "Universitas Indonesia",
-    "Information Systems",
-    "Data Science",
-    "Software Engineering",
-    "Web Development",
-    "Full Stack Developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Python",
-    "Business Analytics",
-    "Data Analytics",
-    "Portfolio",
-  ],
-  authors: [{ name: "Nabeel Muhammad", url: "https://nabeelmuhammad.my.id" }],
-  creator: "Nabeel Muhammad",
-  publisher: "Nabeel Muhammad",
-  alternates: {
-    canonical: "https://nabeelmuhammad.my.id",
-  },
+  metadataBase: new URL(site),
+  title,
+  description,
+  authors: [{ name: portfolio.name, url: site }],
+  creator: portfolio.name,
+  alternates: { canonical: site },
   openGraph: {
-    title: "Nabeel Muhammad",
-    description:
-      "Data Scientist and Software Engineer. Explore my work in data science, machine learning, and full-stack development.",
-    url: "https://nabeelmuhammad.my.id",
-    siteName: "Nabeel Muhammad Portfolio",
+    title,
+    description,
+    url: site,
+    siteName: portfolio.name,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/images/nabeel-portrait.jpg",
-        width: 1254,
-        height: 1254,
-        alt: "Illustrated portrait of Nabeel Muhammad, Data Scientist and Software Engineer",
-      },
-    ],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nabeel Muhammad",
-    description:
-      "Data Scientist and Software Engineer. Explore my work in data science, machine learning, and full-stack development.",
-    images: ["/images/nabeel-portrait.jpg"],
+    title,
+    description,
+    images: [shareImage],
   },
   robots: {
     index: true,
@@ -73,25 +55,34 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ProfilePage",
+      "@id": `${site}/#page`,
+      url: site,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${site}/#website` },
+      mainEntity: { "@id": `${site}/#person` },
+    },
+    {
       "@type": "Person",
-      "@id": "https://nabeelmuhammad.my.id/#person",
-      name: "Nabeel Muhammad",
-      url: "https://nabeelmuhammad.my.id",
-      image: "https://nabeelmuhammad.my.id/images/nabeel-portrait.jpg",
+      "@id": `${site}/#person`,
+      name: portfolio.name,
+      url: site,
+      image: `${site}${portfolio.portrait}`,
+      description: portfolio.summary,
       jobTitle: portfolio.role,
-      worksFor: {
-        "@type": "EducationalOrganization",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
         name: "Universitas Indonesia",
+        url: "https://www.ui.ac.id",
       },
-      sameAs: [
-        "https://github.com/nabeel1209",
-        "https://www.linkedin.com/in/nabeelmuhammad12/",
-      ],
+      sameAs: portfolio.socials.map((social) => social.href),
       knowsAbout: [
-        "Software Engineering",
-        "Web Development",
         "Data Science",
         "Machine Learning",
+        "Software Engineering",
+        "Web Development",
         "Database Systems",
         "Python",
         "TypeScript",
@@ -100,15 +91,11 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://nabeelmuhammad.my.id/#website",
-      url: "https://nabeelmuhammad.my.id",
-      name: "Nabeel Muhammad Portfolio",
-      description:
-        "Portfolio of Nabeel Muhammad - Information Systems student at Universitas Indonesia specializing in data science and software engineering.",
-      publisher: {
-        "@id": "https://nabeelmuhammad.my.id/#person",
-      },
-      inLanguage: "en-US",
+      "@id": `${site}/#website`,
+      url: site,
+      name: portfolio.name,
+      publisher: { "@id": `${site}/#person` },
+      inLanguage: "en",
     },
   ],
 };

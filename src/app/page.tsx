@@ -28,7 +28,7 @@ export default function Home() {
         <section id="about" className="section" aria-labelledby="about-title">
           <div className="container role-intro">
             <h2 id="about-title">
-              Hi, I’m {portfolio.firstName}.{" "}
+              Hi, I’m {portfolio.name}.{" "}
               <span className="muted-heading">A few things at once.</span>
             </h2>
           </div>
