@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nabeelmuhammad.my.id"),
   title: `${portfolio.name} | ${portfolio.role}`,
   description:
-    "Nabeel Muhammad is an Information Systems student at Universitas Indonesia specializing in software engineering, web development, and data science. Explore my projects, skills, and experiences.",
+    "Nabeel Muhammad is a data scientist and software engineer studying Information Systems at Universitas Indonesia, working in machine learning, data analysis, and web and mobile software.",
   keywords: [
     "Nabeel Muhammad",
     "Universitas Indonesia",
@@ -39,17 +39,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Nabeel Muhammad",
     description:
-      "Explore my projects, skills, and experiences in web development, software engineering, and data science.",
+      "Data Scientist and Software Engineer. Explore my work in data science, machine learning, and full-stack development.",
     url: "https://nabeelmuhammad.my.id",
     siteName: "Nabeel Muhammad Portfolio",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/images/fotodiri.png",
-        width: 1200,
-        height: 630,
-        alt: "Nabeel Muhammad - Software Engineer & Data Specialist",
+        url: "/images/nabeel-portrait.jpg",
+        width: 1254,
+        height: 1254,
+        alt: "Illustrated portrait of Nabeel Muhammad, Data Scientist and Software Engineer",
       },
     ],
   },
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nabeel Muhammad",
     description:
-      "Explore my journey in software engineering, web development, and data science.",
-    images: ["/images/fotodiri.png"],
+      "Data Scientist and Software Engineer. Explore my work in data science, machine learning, and full-stack development.",
+    images: ["/images/nabeel-portrait.jpg"],
   },
   robots: {
     index: true,
@@ -81,7 +81,7 @@ const jsonLd = {
       "@id": "https://nabeelmuhammad.my.id/#person",
       name: "Nabeel Muhammad",
       url: "https://nabeelmuhammad.my.id",
-      image: "https://nabeelmuhammad.my.id/images/fotodiri.png",
+      image: "https://nabeelmuhammad.my.id/images/nabeel-portrait.jpg",
       jobTitle: portfolio.role,
       worksFor: {
         "@type": "EducationalOrganization",
@@ -108,7 +108,7 @@ const jsonLd = {
       url: "https://nabeelmuhammad.my.id",
       name: "Nabeel Muhammad Portfolio",
       description:
-        "Portfolio of Nabeel Muhammad - Information Systems student at Universitas Indonesia specializing in software engineering and data science.",
+        "Portfolio of Nabeel Muhammad - Information Systems student at Universitas Indonesia specializing in data science and software engineering.",
       publisher: {
         "@id": "https://nabeelmuhammad.my.id/#person",
       },
@@ -123,7 +123,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body className={inter.variable}>
         <script
           type="application/ld+json"
