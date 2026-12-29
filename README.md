@@ -69,7 +69,8 @@ There is also a [`Dockerfile`](Dockerfile), which serves the site on port 3000.
 
 | Path | Contents |
 | --- | --- |
-| [`src/data/portfolio.ts`](src/data/portfolio.ts) | All roles, projects, skills, and links. Start here to change the content |
+| [`src/data/portfolio.ts`](src/data/portfolio.ts) | Name, summary, skills, and links. Start here to change the content |
+| [`src/data/work.ts`](src/data/work.ts) | Roles, projects, and tools, with their pictures |
 | [`src/app/page.tsx`](src/app/page.tsx) | The page and the order of its sections |
 | [`src/app/globals.css`](src/app/globals.css) | Colors, type, and layout |
 | [`src/app/api/contact`](src/app/api/contact) | The contact form endpoint |

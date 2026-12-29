@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/portfolio";
+import { projects } from "@/data/work";
 
 const HEADER = 76;
-const isStacked = () => !matchMedia("(min-width: 900px)").matches;
+const isStacked = () => !matchMedia("(min-width: 56.25em)").matches;
 
 /**
  * Stacked strips: the panel closing above would throw the tapped strip up the screen.
@@ -75,6 +75,8 @@ export function ProjectSpines() {
               <button
                 type="button"
                 aria-expanded={isOpen}
+                // One project is always open, so its own button cannot close it.
+                aria-disabled={isOpen}
                 aria-controls={`project-${index}`}
                 onClick={(event) => show(index, event.currentTarget)}
                 onFocus={(event) => {

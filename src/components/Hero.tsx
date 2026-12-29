@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { createSwarm, Point } from "@/components/swarm";
 import { portfolio } from "@/data/portfolio";
 
-const cutout = "/images/nabeel-cutout.webp";
+const cutout = new URL("../../public/images/nabeel-cutout.webp", import.meta.url).href;
 const soften = (value: number) => Math.min(255, Math.round(value / 14) * 14);
 
 /** Reads the illustration as a grid of colored points, placed exactly over it. */
@@ -72,13 +72,13 @@ export function Hero() {
     }
     const close = () => art.classList.remove("is-open");
 
-    const image = new window.Image();
-    image.src = cutout;
+    // The picture already on the page, so it is not downloaded a second time.
+    const image = art.querySelector("img")!;
     image
       .decode()
       .then(() => {
         if (signal.aborted) return;
-        const wide = matchMedia("(min-width: 600px)").matches;
+        const wide = matchMedia("(min-width: 37.5em)").matches;
         swarm = createSwarm(surface, host, () => samplePortrait(image, art, surface), {
           clusters: wide
             ? [[0.55, 0.74], [0.72, 0.26], [0.9, 0.62]]
@@ -129,7 +129,7 @@ export function Hero() {
         </h1>
         <p>{portfolio.summary}</p>
         <div className="hero-actions">
-          <a className="text-link" href="#experience">
+          <a className="text-link" href="#work">
             <span className="circle-icon">
               <ArrowDown size={19} />
             </span>{" "}

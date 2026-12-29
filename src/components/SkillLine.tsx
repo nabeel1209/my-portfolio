@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import { portfolio, techIconMap } from "@/data/portfolio";
+import { portfolio } from "@/data/portfolio";
+import { techIconMap } from "@/data/work";
 
 export function SkillLine() {
   return (

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { PointerEvent, ReactNode, useEffect, useRef, useState } from "react";
-import { education, projects, roles, teachingCourses } from "@/data/portfolio";
+import { education, projects, roles, teachingCourses } from "@/data/work";
 
 // Three small groups of points, echoing the k-means panel further down.
 const groups = [
@@ -29,7 +29,14 @@ const shots = ["Sehanta", "UI Women in Business", "Colony Garden"].flatMap(
 
 const pictures: Record<string, ReactNode> = {
   student: (
-    <Image className="role-logo" src={education.logo} alt="" width={200} height={200} />
+    <Image
+      className="role-logo"
+      src={education.logo}
+      alt=""
+      width={200}
+      height={200}
+      sizes="(min-width: 900px) 170px, (min-width: 600px) 18vw, 42vw"
+    />
   ),
   data: (
     <svg viewBox="0 0 100 80">

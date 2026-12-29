@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { techFields } from "@/data/portfolio";
+import { techFields } from "@/data/work";
 
 /** Two fields, analysis and build, slide together once. Tools in the overlap serve both. */
 export function TechFields() {

@@ -5,6 +5,7 @@ import { Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { portfolio } from "@/data/portfolio";
 
+const logo = new URL("../../public/images/LOGO.png", import.meta.url).href;
 const links = [
   ...portfolio.navigation,
   { label: "Contact", href: "#contact" },
@@ -60,10 +61,10 @@ export function PortfolioHeader() {
     );
     // The menu covers the screen: hold the page behind it still and out of reach.
     const root = document.documentElement;
-    const main = document.querySelector("main");
+    const behind = document.querySelectorAll<HTMLElement>("main, footer, .skip-link");
     root.style.overflow = "hidden";
-    if (main) main.inert = true;
-    matchMedia("(min-width: 900px)").addEventListener(
+    behind.forEach((element) => (element.inert = true));
+    matchMedia("(min-width: 56.25em)").addEventListener(
       "change",
       () => setOpen(false),
       { signal },
@@ -71,7 +72,7 @@ export function PortfolioHeader() {
     return () => {
       control.abort();
       root.style.overflow = "";
-      if (main) main.inert = false;
+      behind.forEach((element) => (element.inert = false));
     };
   }, [open]);
   return (
@@ -80,7 +81,7 @@ export function PortfolioHeader() {
         <a href="#top" className="wordmark" aria-label="Nabeel, back to top">
           <span className="wordmark-logo">
             <Image
-              src="/images/LOGO.png"
+              src={logo}
               alt="Nabeel logo"
               width={34}
               height={34}

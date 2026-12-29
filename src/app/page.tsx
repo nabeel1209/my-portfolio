@@ -92,7 +92,7 @@ export default function Home() {
                 Data science and full-stack engineering, applied to real
                 problems.
               </p>
-              <a className="button button-light" href="#experience">
+              <a className="button button-light" href="#work">
                 See the work
               </a>
             </div>

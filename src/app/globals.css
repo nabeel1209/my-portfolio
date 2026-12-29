@@ -9,6 +9,22 @@
   --muted: #a1a9b8;
   --accent: #a78bfa;
   --border: #272d39;
+  /* Dark ink on the violet fields. */
+  --ink: #130f20;
+  --accent-soft: #b9a6f7;
+  /* The portrait's own ground: hero, menu, contact and the software engineer color. */
+  --teal: #3d676c;
+  --on-teal: #e3eeef;
+  --teal-line: #ffffff80;
+  --teal-well: color-mix(in srgb, var(--canvas) 42%, transparent);
+  --orange: #ee9f62;
+  --on-orange: #24170d;
+  /* Experience band and its line. */
+  --band: #10141e;
+  --track: #2a3140;
+  /* Line drawings. */
+  --art-ground: #171d2a;
+  --art-line: #596377;
   --radius: 1rem;
   /* Shared right-hand column: section intros and dates align to it. */
   --aside: clamp(280px, 28vw, 380px);
@@ -78,7 +94,7 @@ h2 {
 }
 p {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.7;
   text-wrap: pretty;
 }
@@ -105,7 +121,7 @@ p {
   min-height: 46px;
   border: 1px solid var(--border);
   border-radius: 99px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -125,18 +141,18 @@ p {
 }
 .button-accent {
   background: var(--accent);
-  color: #121020;
+  color: var(--ink);
   border-color: transparent;
 }
 .button-accent:hover {
-  background: #bca6fb;
+  background: var(--accent-soft);
 }
 .text-link {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .text-link:hover {
   color: var(--accent);
@@ -194,7 +210,7 @@ p {
   outline-color: var(--text);
 }
 .wordmark {
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 650;
   letter-spacing: -0.045em;
   min-height: 44px;
@@ -246,7 +262,7 @@ p {
   border-radius: 999px;
   background: var(--text);
   color: var(--canvas);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
 }
 .menu-lines {
@@ -277,6 +293,12 @@ p {
 .site-header.is-open .accent-dot {
   color: var(--canvas);
 }
+/* The portrait's own paper. */
+.mobile-nav,
+.hero-stage,
+.contact-stage {
+  background: var(--teal) url("../../public/images/portrait-ground.webp") 0 0 / 270px;
+}
 /* The hero's teal, opened over the whole screen. */
 .mobile-nav {
   position: fixed;
@@ -288,7 +310,6 @@ p {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 108px 32px 28px;
-  background: #3d676c url(/images/portrait-ground.webp) 0 0 / 270px;
   animation: menu-open 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes menu-open {
@@ -316,7 +337,7 @@ p {
   gap: 10px;
   min-height: 44px;
   margin-top: auto;
-  font-size: 17px;
+  font-size: 1.0625rem;
   letter-spacing: -0.01em;
 }
 .hero {
@@ -324,13 +345,13 @@ p {
 }
 /* The portrait's own teal ground, carried across the whole stage. */
 .hero-stage {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
   margin: 0 12px;
   border-radius: 24px;
   overflow: hidden;
-  background: #3d676c url(/images/portrait-ground.webp) 0 0 / 270px;
 }
 .hero-stage a:focus-visible {
   outline-color: var(--text);
@@ -347,8 +368,8 @@ p {
   pointer-events: auto;
 }
 .hero-copy h1 {
-  /* As wide as the column: the longest line is just under 6em. */
-  font-size: min(calc((100vw - 64px) / 6.05), 5.25rem);
+  /* As wide as the column: the longest line is just under 6em. Measured from the stage, so a scrollbar counts. */
+  font-size: min(calc((100cqw - 40px) / 6.05), 5.25rem);
   line-height: 1.02;
   font-weight: 450;
   letter-spacing: -0.045em;
@@ -356,8 +377,8 @@ p {
 .hero-copy p {
   max-width: 390px;
   margin-top: 20px;
-  color: #e3eeef;
-  font-size: 16px;
+  color: var(--on-teal);
+  font-size: 1rem;
   line-height: 1.6;
 }
 .hero-amp {
@@ -376,7 +397,7 @@ p {
   text-underline-offset: 5px;
 }
 .hero-actions .circle-icon {
-  border-color: #ffffff80;
+  border-color: var(--teal-line);
 }
 .hero-points {
   position: absolute;
@@ -418,18 +439,22 @@ p {
 }
 .skill-line {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Two columns, or one when the type is large. */
+  grid-template-columns: repeat(auto-fill, minmax(max(40%, 7.4rem), 1fr));
   justify-content: space-between;
-  gap: 14px 26px;
+  gap: 14px clamp(12px, 20vw - 52px, 26px);
   padding-block: 26px;
   border-bottom: 1px solid var(--border);
 }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .skill-line {
     grid-template-columns: repeat(4, auto);
   }
+  .skill-line li {
+    white-space: nowrap;
+  }
 }
-@media (min-width: 1180px) {
+@media (min-width: 73.75em) {
   .skill-line {
     display: flex;
   }
@@ -439,9 +464,8 @@ p {
   align-items: center;
   gap: 10px;
   color: #c3cad6;
-  font-size: 17px;
+  font-size: 1.0625rem;
   letter-spacing: -0.02em;
-  white-space: nowrap;
 }
 .skill-line img {
   width: 24px;
@@ -464,20 +488,20 @@ p {
   border-top: 1px solid var(--border);
 }
 .role-student {
-  --fill: #f8fafc;
-  --on: #090d16;
+  --fill: var(--text);
+  --on: var(--canvas);
 }
 .role-data {
-  --fill: #a78bfa;
-  --on: #130f20;
+  --fill: var(--accent);
+  --on: var(--ink);
 }
 .role-software {
-  --fill: #3d676c;
-  --on: #f8fafc;
+  --fill: var(--teal);
+  --on: var(--text);
 }
 .role-teaching {
-  --fill: #ee9f62;
-  --on: #24170d;
+  --fill: var(--orange);
+  --on: var(--on-orange);
 }
 .role-row > a {
   position: relative;
@@ -495,7 +519,7 @@ p {
   display: block;
   max-width: 420px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 .role-note > span {
@@ -554,14 +578,14 @@ p {
 .role-card ul {
   width: 100%;
   padding: 0 9%;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.35;
 }
 .role-card li {
   padding: 9px 0;
-  border-top: 1px solid #24170d33;
+  border-top: 1px solid color-mix(in srgb, var(--on) 20%, transparent);
 }
 .role-card li:first-child {
   border: 0;
@@ -571,7 +595,7 @@ p {
     opacity: 0;
   }
 }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .role-row > a {
     grid-template-columns: minmax(0, 1fr) minmax(240px, 0.7fr);
     grid-template-rows: auto 1fr;
@@ -585,7 +609,7 @@ p {
   }
 }
 /* With a mouse, only the row in use opens and its card travels between rows. */
-@media (min-width: 900px) and (hover: hover) {
+@media (min-width: 56.25em) and (hover: hover) {
   .role-intro {
     margin-bottom: 48px;
   }
@@ -615,7 +639,7 @@ p {
     max-width: 560px;
     overflow: hidden;
     opacity: 0;
-    font-size: 18px;
+    font-size: 1.125rem;
     letter-spacing: -0.01em;
     transition: opacity 0.3s;
   }
@@ -679,7 +703,7 @@ p {
     animation: role-shot-in 0.35s both;
   }
   .role-card ul {
-    font-size: clamp(13px, 1.2vw, 17px);
+    font-size: clamp(0.8125rem, 1.2vw, 1.0625rem);
   }
   .role-card li {
     padding: clamp(4px, 0.6vw, 9px) 0;
@@ -707,21 +731,21 @@ p {
   width: calc(100% + 52px);
   max-width: none;
   margin: 0 -26px 26px;
-  background: #171d2a;
+  background: var(--art-ground);
   fill: none;
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .art-line {
-  stroke: #596377;
+  stroke: var(--art-line);
 }
 .art-solid {
-  fill: #171d2a;
-  stroke: #596377;
+  fill: var(--art-ground);
+  stroke: var(--art-line);
 }
 .art-dot {
-  fill: #596377;
+  fill: var(--art-line);
 }
 .art-key {
   fill: var(--accent);
@@ -743,12 +767,12 @@ p {
   stroke-width: 3;
 }
 .art-handle {
-  fill: #171d2a;
+  fill: var(--art-ground);
   stroke: var(--accent);
 }
 .art-cursor {
   fill: var(--text);
-  stroke: #171d2a;
+  stroke: var(--art-ground);
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .art-phone,
@@ -771,7 +795,7 @@ p {
     fill: var(--accent);
   }
   .capability:hover .art-label {
-    stroke: #130f20;
+    stroke: var(--ink);
   }
   .capability:hover .art-handle,
   .capability:hover .art-guide {
@@ -787,7 +811,7 @@ p {
   }
 }
 .capability h3 {
-  font-size: 22px;
+  font-size: 1.375rem;
   letter-spacing: -0.025em;
   font-weight: 500;
   line-height: 1.15;
@@ -801,7 +825,7 @@ p {
   display: block;
   margin-top: auto;
   padding-top: 24px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: #b8bfcc;
 }
 
@@ -812,14 +836,14 @@ p {
   grid-template-areas: "text" "plot" "controls";
   grid-template-columns: minmax(0, 1fr);
   background: var(--accent);
-  color: #130f20;
+  color: var(--ink);
   border-radius: var(--radius);
   overflow: hidden;
   margin-bottom: 14px;
 }
 .model-panel p,
 .model-panel .capability-tools {
-  color: #130f20;
+  color: var(--ink);
 }
 .model-text {
   grid-area: text;
@@ -847,7 +871,7 @@ p {
   display: block;
   width: 100%;
   height: 320px;
-  border-block: 1.25px solid #130f208c;
+  border-block: 1.25px solid color-mix(in srgb, var(--ink) 55%, transparent);
   cursor: crosshair;
   touch-action: manipulation;
 }
@@ -869,13 +893,13 @@ p {
   flex-wrap: wrap;
   align-items: center;
   flex-basis: 100%;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .cluster-groups > span {
   margin-right: 12px;
 }
-@media (max-width: 359px) {
+@media (max-width: 22.4375em) {
   .cluster-groups > span {
     flex-basis: 100%;
   }
@@ -891,35 +915,35 @@ p {
   transition: background 0.2s;
 }
 .cluster-groups button:hover {
-  background: #130f2024;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
 }
 .cluster-groups button[aria-pressed="true"] {
-  background: #130f20;
+  background: var(--ink);
   color: var(--text);
 }
 .cluster-action {
   min-height: 44px;
   padding: 8px 18px;
-  border: 1.25px solid #130f20;
+  border: 1.25px solid var(--ink);
   border-radius: 99px;
   background: transparent;
   color: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   transition:
     background 0.2s,
     color 0.2s;
 }
 .cluster-action:hover {
-  background: #130f20;
+  background: var(--ink);
   color: var(--text);
 }
 .model-panel button:focus-visible {
-  outline-color: #130f20;
+  outline-color: var(--ink);
   outline-offset: 3px;
 }
 .model-panel .cluster-status {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -933,7 +957,7 @@ p {
 }
 .tech-field.is-analysis {
   grid-row: 1 / 3;
-  background: rgb(167 139 250 / 0.17);
+  background: color-mix(in srgb, var(--accent) 17%, transparent);
 }
 .tech-field.is-build {
   grid-row: 2 / 4;
@@ -955,22 +979,21 @@ p {
 }
 .tech-side h3 {
   margin-bottom: 18px;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 400;
   letter-spacing: -0.035em;
 }
 .tech-side ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.875rem), 1fr));
   gap: 15px 12px;
 }
 .tech-side li {
   display: flex;
   align-items: center;
   gap: 11px;
-  font-size: 16px;
+  font-size: 1rem;
   letter-spacing: -0.02em;
-  white-space: nowrap;
 }
 .tech-side img {
   flex: none;
@@ -1001,12 +1024,11 @@ p {
   }
 }
 .experience-band {
-  background: #10141e;
+  background: var(--band);
   border-block: 1px solid #ffffff05;
 }
 .journey {
   position: relative;
-  overflow-anchor: none;
 }
 .journey > svg {
   position: absolute;
@@ -1018,7 +1040,7 @@ p {
 }
 .journey path {
   fill: none;
-  stroke: #2a3140;
+  stroke: var(--track);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
@@ -1048,66 +1070,44 @@ p {
   object-fit: contain;
   border-radius: 50%;
   background: #0d121b;
-  box-shadow: 0 0 0 7px #10141e, 0 0 0 9px #2a3140;
+  box-shadow: 0 0 0 7px var(--band), 0 0 0 9px var(--track);
   transition: box-shadow 0.5s;
 }
 .journey-stop.is-reached > img {
-  box-shadow: 0 0 0 7px #10141e, 0 0 0 9.5px var(--accent);
+  box-shadow: 0 0 0 7px var(--band), 0 0 0 9.5px var(--accent);
 }
 .journey-date {
-  font-size: 15px;
-  color: #b9a6f7;
+  font-size: 0.9375rem;
+  color: var(--accent-soft);
   font-variant-numeric: tabular-nums;
 }
 .journey-stop h3 {
   margin-bottom: 4px;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
 .journey-headline {
   margin-top: 16px;
-  font-size: 24px;
+  /* The limit keeps the longest word on a narrow screen when the browser’s type is large. */
+  font-size: min(1.5rem, 9.5vw);
   line-height: 1.24;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.journey-headline button {
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: left;
-  text-wrap: balance;
+/* The role at reading height is lit; only colors change, so nothing moves. */
+.is-main .journey-headline {
   color: #7d8697;
+}
+.is-main :is(.journey-headline, .journey-points li, .journey-courses li) {
   transition: color 0.45s;
 }
-.journey-headline button:hover,
-.is-open .journey-headline button {
+.is-main.is-current .journey-headline {
   color: var(--text);
 }
-.journey-headline button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 6px;
-  border-radius: 6px;
-}
-.journey-fold {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  opacity: 0;
-  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s, visibility 0s 0.55s;
-}
-.is-open > div > .journey-fold {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  opacity: 1;
-  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s 0.12s, visibility 0s;
-}
-.journey-details {
-  min-height: 0;
-  overflow: hidden;
+.is-main.is-current :is(.journey-points li, .journey-courses li) {
+  color: #d9dee7;
 }
 .journey-details > * {
   margin-top: 24px;
@@ -1119,9 +1119,9 @@ p {
 .journey-points li {
   position: relative;
   padding-left: 19px;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
-  color: #d9dee7;
+  color: var(--muted);
   text-wrap: pretty;
 }
 .journey-points li::before {
@@ -1141,7 +1141,8 @@ p {
   gap: 2px 18px;
   padding: 13px 0;
   border-top: 1px solid #ffffff17;
-  font-size: 16px;
+  color: var(--muted);
+  font-size: 1rem;
   line-height: 1.45;
 }
 .journey-courses li:first-child {
@@ -1150,7 +1151,7 @@ p {
 }
 .journey-courses span,
 .journey-tools {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .journey-stop.is-early {
@@ -1163,19 +1164,12 @@ p {
 }
 .is-early .journey-headline {
   margin-top: 6px;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   letter-spacing: 0;
 }
 .journey-stop:last-child {
   padding-bottom: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .journey-fold,
-  .is-open > div > .journey-fold,
-  .journey-headline button {
-    transition: none;
-  }
 }
 .spines ul {
   display: grid;
@@ -1201,9 +1195,12 @@ p {
   width: 100%;
   padding: 19px 22px;
   text-align: left;
-  font-size: 20px;
+  font-size: 1.25rem;
   letter-spacing: -0.03em;
   outline: none;
+}
+.spines li > button[aria-disabled="true"] {
+  cursor: default;
 }
 .spine-panel {
   display: grid;
@@ -1241,20 +1238,20 @@ p {
 }
 .spine-text p {
   color: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
 }
 .spine-text span {
   display: block;
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .spine-text a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   min-height: 44px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -1287,7 +1284,6 @@ p {
 .contact-stage {
   margin: 0 12px;
   border-radius: 24px;
-  background: #3d676c url(/images/portrait-ground.webp) 0 0 / 270px;
 }
 .footer-cta {
   display: grid;
@@ -1309,7 +1305,7 @@ p {
 }
 .lost p {
   margin: 26px 0 30px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 .lost div > div {
   display: flex;
@@ -1321,16 +1317,16 @@ p {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-decoration: underline;
-  text-decoration-color: #ffffff80;
+  text-decoration-color: var(--teal-line);
   text-underline-offset: 5px;
 }
 .lost-link:hover {
   text-decoration-color: currentColor;
 }
 .contact-stage p {
-  color: #e4eced;
+  color: var(--on-teal);
 }
 .contact-stage .muted-heading {
   color: var(--canvas);
@@ -1341,7 +1337,7 @@ p {
 .footer-cta p a {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: #ffffff80;
+  text-decoration-color: var(--teal-line);
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
@@ -1349,7 +1345,7 @@ p {
   text-decoration-color: currentColor;
 }
 .footer-cta h2 {
-  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-size: clamp(min(2.6rem, 13vw), 8vw, 6rem);
   line-height: 1.04;
 }
 .contact-form {
@@ -1362,7 +1358,7 @@ p {
   gap: 8px;
 }
 .contact-field label {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .contact-field input,
@@ -1372,10 +1368,10 @@ p {
   padding: 12px 14px;
   border: 1px solid #ffffff99;
   border-radius: 10px;
-  background: rgb(9 13 22 / 0.42);
+  background: var(--teal-well);
   color: var(--text);
   font: inherit;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   transition: border-color 0.2s;
 }
@@ -1407,7 +1403,7 @@ p {
   border-radius: 10px;
   background: #2a161c;
   color: #ffc9d2;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .contact-stage :is(a, button):focus-visible {
@@ -1425,7 +1421,7 @@ p {
   align-self: center;
   padding: 28px;
   border-radius: var(--radius);
-  background: rgb(9 13 22 / 0.42);
+  background: var(--teal-well);
 }
 .contact-sent-icon {
   display: grid;
@@ -1434,7 +1430,7 @@ p {
   height: 42px;
   border-radius: 50%;
   background: var(--accent);
-  color: #121020;
+  color: var(--ink);
 }
 .contact-sent p {
   margin: 18px 0 10px;
@@ -1443,7 +1439,7 @@ p {
 .contact-sent strong {
   display: block;
   color: var(--text);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 500;
 }
 .contact-sent .text-link {
@@ -1458,7 +1454,7 @@ p {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1px solid #31244860;
+  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
 }
 .footer-field {
   position: sticky;
@@ -1467,11 +1463,14 @@ p {
   gap: 36px;
   padding: 40px 0 14px;
   background: var(--accent);
-  color: #130f20;
+  color: var(--ink);
 }
 .footer-field nav {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
+  /* With wider letter spacing a long name breaks instead of widening the page. */
+  overflow-wrap: anywhere;
   font-size: 18.5vw;
   line-height: 1.02;
   font-weight: 450;
@@ -1481,7 +1480,7 @@ p {
   transition: opacity 0.25s;
 }
 .footer-field a:focus-visible {
-  outline-color: #130f20;
+  outline-color: var(--ink);
 }
 @media (hover: hover) {
   .footer-field nav:has(a:hover) a:not(:hover) {
@@ -1494,7 +1493,7 @@ p {
   justify-content: space-between;
   align-items: center;
   gap: 4px 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .footer-bottom a {
   display: inline-flex;
@@ -1506,13 +1505,13 @@ p {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-@media (max-width: 479px) {
+@media (max-width: 29.9375em) {
   .wordmark {
-    font-size: 25px;
+    font-size: min(1.5625rem, 7.9vw);
     gap: 9px;
   }
 }
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .container {
     width: min(1180px, calc(100% - 72px));
   }
@@ -1557,12 +1556,12 @@ p {
     margin: 0;
   }
 }
-@media (min-width: 720px) {
+@media (min-width: 45em) {
   .capabilities {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .section {
     padding-block: 90px;
   }
@@ -1579,7 +1578,7 @@ p {
   .desktop-nav a {
     position: relative;
     padding: 12px 0;
-    font-size: 16px;
+    font-size: 1rem;
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
@@ -1646,7 +1645,7 @@ p {
     height: 100%;
     min-height: 560px;
     border-block: 0;
-    border-left: 1.25px solid #130f208c;
+    border-left: 1.25px solid color-mix(in srgb, var(--ink) 55%, transparent);
   }
   .tech-fields {
     /* Stays inside the page margin, so the page never scrolls sideways. */
@@ -1677,7 +1676,7 @@ p {
   }
   .tech-side h3 {
     margin-bottom: 34px;
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .tech-side ul {
     grid-template-columns: 1fr;
@@ -1687,8 +1686,9 @@ p {
     grid-template-columns: repeat(3, auto);
   }
   .tech-side li {
+    white-space: nowrap;
     gap: clamp(8px, 0.9vw, 13px);
-    font-size: clamp(14px, 1.45vw, 18px);
+    font-size: clamp(0.875rem, 1.45vw, 1.125rem);
   }
   .tech-side img {
     width: clamp(22px, 2.5vw, 30px);
@@ -1707,11 +1707,11 @@ p {
     height: 68px;
   }
   .journey-stop h3 {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .journey-headline {
     margin-top: 20px;
-    font-size: clamp(27px, 2.3vw, 32px);
+    font-size: clamp(1.6875rem, 2.3vw, 2rem);
     line-height: 1.18;
   }
   .journey-stop.is-early {
@@ -1733,7 +1733,7 @@ p {
   .is-early .journey-headline {
     grid-column: 1;
     margin-top: 2px;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
   }
   .journey-stop:last-child {
@@ -1765,7 +1765,7 @@ p {
     writing-mode: vertical-rl;
     rotate: 180deg;
     padding: 28px 0;
-    font-size: 24px;
+    font-size: 1.5rem;
     transition: opacity 0.25s 0.15s;
   }
   .spines li.is-open > button {
@@ -1795,7 +1795,7 @@ p {
   }
   .spine-text h3 {
     display: block;
-    font-size: 30px;
+    font-size: 1.875rem;
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.045em;
@@ -1822,7 +1822,7 @@ p {
   }
 }
 /* The two hero links do not fit on one line here: stack them as a matching pair. */
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   .hero-actions {
     flex-direction: column;
     align-items: flex-start;
@@ -1840,7 +1840,7 @@ p {
   }
   .hero-actions [download] svg {
     padding: 11px;
-    border: 1px solid #ffffff80;
+    border: 1px solid var(--teal-line);
     border-radius: 50%;
   }
 }
@@ -1856,5 +1856,33 @@ p {
   }
   .role-float .is-open .role-shot {
     animation: none;
+  }
+}
+/* High-contrast mode replaces every background: keep the pictures, and mark states with system colors. */
+@media (forced-colors: active) {
+  .cluster-canvas,
+  .role-card {
+    forced-color-adjust: none;
+  }
+  .cluster-canvas {
+    background: var(--accent);
+  }
+  .cluster-groups button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .spines li {
+    border: 1px solid CanvasText;
+  }
+  .menu-toggle {
+    border: 1px solid ButtonBorder;
+  }
+  .menu-lines::before,
+  .menu-lines::after,
+  .desktop-nav a::after,
+  .journey-points li::before {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
 }
