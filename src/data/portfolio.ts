@@ -4,7 +4,7 @@ export const portfolio = {
   roleLines: ["Data Scientist", "Software", "Engineer."],
   summary:
     "I turn data into answers people can act on, and ideas into web and mobile software they can use.",
-  email: "nabeelmuhammad1209@gmail.com",
+  email: "contact@nabeelmuhammad.my.id",
   portrait: "/images/nabeel-portrait.jpg",
   cv: "/pdfs/CV-NabeelMuhammad.pdf",
   location: "Indonesia",

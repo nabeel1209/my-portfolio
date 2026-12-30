@@ -4,7 +4,7 @@ The source of my portfolio, live at [nabeelmuhammad.my.id](https://nabeelmuhamma
 
 I'm an Information Systems undergraduate at Universitas Indonesia, working in data science and software engineering. I turn data into answers people can act on, and ideas into web and mobile software they can use.
 
-[CV](public/pdfs/CV-NabeelMuhammad.pdf) · [LinkedIn](https://www.linkedin.com/in/nabeelmuhammad12/) · [GitHub](https://github.com/nabeel1209) · [Email](mailto:nabeelmuhammad1209@gmail.com)
+[CV](public/pdfs/CV-NabeelMuhammad.pdf) · [LinkedIn](https://www.linkedin.com/in/nabeelmuhammad12/) · [GitHub](https://github.com/nabeel1209) · [Email](mailto:contact@nabeelmuhammad.my.id)
 
 ## Experience
 
